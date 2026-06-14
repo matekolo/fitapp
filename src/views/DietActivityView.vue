@@ -78,6 +78,7 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { IonPage, IonContent } from '@ionic/vue';
+import { userStore } from '@/store/userStore';
 
 const router = useRouter();
 
@@ -88,6 +89,24 @@ const activity = ref('Niski');
 const diet = ref('Wszystko');
 
 const finish = () => {
+  userStore.activity = activity.value;
+  userStore.diet = diet.value;
+
+  if (userStore.goal === 'Schudnąć') {
+  userStore.caloriesGoal = 2200;
+}
+
+if (userStore.goal === 'Zbudować masę mięśniową') {
+  userStore.caloriesGoal = 3200;
+}
+
+if (userStore.goal === 'Poprawić kondycję') {
+  userStore.caloriesGoal = 2600;
+}
+
+if (userStore.goal === 'Utrzymać wagę') {
+  userStore.caloriesGoal = 2800;
+}
   router.push('/dashboard');
 };
 </script>

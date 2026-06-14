@@ -4,6 +4,8 @@
 
       <div class="container">
 
+        <!-- HEADER -->
+
         <div class="header">
 
           <div>
@@ -12,8 +14,12 @@
             </p>
 
             <h1 class="greeting">
-              Cześć, Michał! 👋
+              Cześć, {{ userStore.name }}! 👋
             </h1>
+
+            <p class="goal-info">
+              Cel: {{ userStore.goal }}
+            </p>
           </div>
 
           <img
@@ -34,21 +40,19 @@
             </p>
 
             <h2 class="calories">
-              1450
-              <span>/ 2500 kcal</span>
+              {{ userStore.caloriesEaten }}
+              <span>/ {{ userStore.caloriesGoal }} kcal</span>
             </h2>
 
             <div class="macros">
-              B: 85g
-              T: 40g
-              W: 120g
+              Dieta: {{ userStore.diet }}
             </div>
 
           </div>
 
           <div class="circle">
             <div class="circle-inner">
-              58%
+              {{ caloriesPercentage }}%
             </div>
           </div>
 
@@ -61,6 +65,7 @@
           <div class="stat-card">
 
             <div class="stat-header">
+
               <img
                 :src="waterIcon"
                 class="stat-icon"
@@ -69,10 +74,14 @@
               <span class="stat-title">
                 Woda
               </span>
+
             </div>
 
             <h3>
-              1.5 / 2.5 L
+              {{ userStore.waterDrank }}
+              /
+              {{ userStore.waterGoal }}
+              ml
             </h3>
 
           </div>
@@ -80,6 +89,7 @@
           <div class="stat-card">
 
             <div class="stat-header">
+
               <img
                 :src="statsIcon"
                 class="stat-icon"
@@ -88,10 +98,11 @@
               <span class="stat-title">
                 Spalone
               </span>
+
             </div>
 
             <h3>
-              340 kcal
+              {{ userStore.caloriesBurned }} kcal
             </h3>
 
           </div>
@@ -132,6 +143,8 @@
 
         </div>
 
+        <!-- POSIŁEK -->
+
         <div class="meal-card">
 
           <div>
@@ -141,7 +154,9 @@
             </strong>
 
             <p>
-              Zostało: 1050 kcal
+              Pozostało:
+              {{ userStore.caloriesGoal - userStore.caloriesEaten }}
+              kcal
             </p>
 
           </div>
@@ -154,22 +169,38 @@
 
       </div>
 
+      <BottomNavigation />
+
     </ion-content>
   </ion-page>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import { IonPage, IonContent } from '@ionic/vue';
 
 import avatar from '@/assets/images/avatar.png';
+
 import waterIcon from '@/assets/icons/water.ico';
 import statsIcon from '@/assets/icons/stats.ico';
+
+import BottomNavigation from '@/components/BottomNavigation.vue';
+
+import { userStore } from '@/store/userStore';
 
 const today = new Date();
 
 const formattedDate = today.toLocaleDateString('pl-PL', {
   day: 'numeric',
   month: 'long'
+});
+
+const caloriesPercentage = computed(() => {
+  if (userStore.caloriesGoal === 0) return 0;
+
+  return Math.round(
+    (userStore.caloriesEaten / userStore.caloriesGoal) * 100
+  );
 });
 </script>
 
@@ -198,6 +229,12 @@ const formattedDate = today.toLocaleDateString('pl-PL', {
 .greeting {
   color: white;
   font-size: 28px;
+  margin-top: 4px;
+}
+
+.goal-info {
+  color: #18d89f;
+  font-size: 14px;
   margin-top: 4px;
 }
 
@@ -250,11 +287,7 @@ const formattedDate = today.toLocaleDateString('pl-PL', {
 
   border-radius: 50%;
 
-  background:
-    conic-gradient(
-      #18d89f 58%,
-      #22365f 58%
-    );
+  background: #22365f;
 
   display: flex;
   justify-content: center;
@@ -303,8 +336,6 @@ const formattedDate = today.toLocaleDateString('pl-PL', {
 .stat-icon {
   width: 20px;
   height: 20px;
-
-  object-fit: contain;
 }
 
 .stat-title {
@@ -318,7 +349,7 @@ const formattedDate = today.toLocaleDateString('pl-PL', {
 }
 
 .section-header {
-  margin-top: 25px;
+  margin-top: 30px;
 
   display: flex;
   justify-content: space-between;
@@ -327,7 +358,7 @@ const formattedDate = today.toLocaleDateString('pl-PL', {
 
 .section-header h2 {
   color: white;
-  font-size: 22px;
+  font-size: 24px;
 }
 
 .section-header span {
@@ -353,14 +384,14 @@ const formattedDate = today.toLocaleDateString('pl-PL', {
 .plan-card strong,
 .meal-card strong {
   color: white;
+  font-size: 16px;
 }
 
 .plan-card p,
 .meal-card p {
   color: #8ea0bf;
+  margin-top: 4px;
   font-size: 13px;
-
-  margin-top: 5px;
 }
 
 .play-button,
@@ -376,6 +407,6 @@ const formattedDate = today.toLocaleDateString('pl-PL', {
   color: white;
 
   font-size: 18px;
-  font-weight: bold;
+  font-weight: 700;
 }
 </style>

@@ -6,13 +6,14 @@ import LoginView from '../views/LoginView.vue';
 //import RegisterView from '../views/RegisterView.vue';
 
 import GoalView from '../views/GoalView.vue';
+import GoalEditView from '../views/GoalEditView.vue';
 import ParametersView from '../views/ParametersView.vue';
 import DietActivityView from '../views/DietActivityView.vue';
 
 import DashboardView from '../views/DashboardView.vue';
 //import TrainingView from '../views/TrainingView.vue';
 //import TrainingDetailsView from '../views/TrainingDetailsView.vue';
-//import ProfileView from '../views/ProfileView.vue';
+import ProfileView from '../views/ProfileView.vue';
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -42,6 +43,12 @@ const routes: Array<RouteRecordRaw> = [
      path: '/goal',
      name: 'Goal',
      component: GoalView,
+   },
+
+   {
+     path: '/goal-edit',
+     name: 'GoalEdit',
+     component: GoalEditView,
    },
 
   {
@@ -74,11 +81,11 @@ const routes: Array<RouteRecordRaw> = [
   //   component: TrainingDetailsView,
   // },
 
-  // {
-  //   path: '/profile',
-  //   name: 'Profile',
-  //   component: ProfileView,
-  // },
+  {
+    path: '/profile',
+     name: 'Profile',
+     component: ProfileView,
+   },
 ];
 
 const router = createRouter({

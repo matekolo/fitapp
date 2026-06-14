@@ -51,6 +51,7 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { IonPage, IonContent } from '@ionic/vue';
+import { userStore } from '@/store/userStore';
 
 const router = useRouter();
 
@@ -64,6 +65,7 @@ const goals = [
 const selectedGoal = ref('');
 
 const goNext = () => {
+  userStore.goal = selectedGoal.value;
   router.push('/parameters');
 };
 </script>

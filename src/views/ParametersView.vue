@@ -81,6 +81,7 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { IonPage, IonContent } from '@ionic/vue';
+import { userStore } from '@/store/userStore';
 
 const router = useRouter();
 
@@ -90,6 +91,10 @@ const weight = ref(75);
 const height = ref(180);
 
 const goNext = () => {
+  userStore.gender = gender.value;
+  userStore.age = age.value;
+  userStore.weight = weight.value;
+  userStore.height = height.value;
   router.push('/diet-activity');
 };
 </script>
