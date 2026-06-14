@@ -23,27 +23,32 @@
             Cel Główny
           </div>
 
-          <div class="goal-options">
+          <div
+            class="goal-value"
+            @click="showGoals = !showGoals"
+          >
+            {{ goal }}
+          </div>
 
-            <button
+          <div
+            v-if="showGoals"
+            class="goal-menu"
+          >
+
+            <div
               v-for="item in goals"
               :key="item"
-              class="goal-card"
-              :class="{ selected: goal === item }"
-              @click="goal = item"
+              class="goal-option"
+              @click="selectGoal(item)"
             >
-              <span>{{ item }}</span>
-
-              <span class="arrow">
-                →
-              </span>
-            </button>
+              {{ item }}
+            </div>
 
           </div>
 
         </div>
 
-        <!-- DIETA -->
+        <!-- DIETETYCZNE -->
 
         <div class="card">
 
@@ -148,21 +153,27 @@ const goals = [
   'Utrzymać wagę'
 ];
 
-const goal = ref(userStore.goal);
+const goal = ref(
+  userStore.goal || 'Zbudować masę mięśniową'
+);
 
 const caloriesGoal = ref(userStore.caloriesGoal);
 const proteinGoal = ref(userStore.proteinGoal);
 const waterGoal = ref(userStore.waterGoal);
-
 const targetWeight = ref(userStore.targetWeight);
+
+const showGoals = ref(false);
+
+const selectGoal = (newGoal: string) => {
+  goal.value = newGoal;
+  showGoals.value = false;
+};
 
 const saveChanges = () => {
   userStore.goal = goal.value;
-
   userStore.caloriesGoal = Number(caloriesGoal.value);
   userStore.proteinGoal = Number(proteinGoal.value);
   userStore.waterGoal = Number(waterGoal.value);
-
   userStore.targetWeight = Number(targetWeight.value);
 
   router.push('/profile');
@@ -223,45 +234,43 @@ const saveChanges = () => {
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
-/* CELE */
+/* GOAL */
 
-.goal-options {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.goal-value {
+  color: white;
+
+  font-size: 18px;
+
+  cursor: pointer;
 }
 
-.goal-card {
-  height: 55px;
-
-  border: none;
-  border-radius: 12px;
+.goal-menu {
+  margin-top: 15px;
 
   background: #22365f;
 
+  border-radius: 12px;
+
+  overflow: hidden;
+}
+
+.goal-option {
+  padding: 14px 16px;
+
   color: white;
 
-  padding: 0 16px;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  font-size: 14px;
-
-  transition: .2s;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
-.goal-card.selected {
-  border: 2px solid #18d89f;
+.goal-option:last-child {
+  border-bottom: none;
 }
 
-.arrow {
-  color: #18d89f;
-  font-size: 18px;
+.goal-option:active {
+  background: #18d89f;
 }
 
-/* DIETA */
+/* SETTINGS */
 
 .setting-row {
   display: flex;
@@ -298,7 +307,7 @@ const saveChanges = () => {
   font-size: 15px;
 }
 
-/* WAGA */
+/* WEIGHT */
 
 .weight-row {
   display: flex;
@@ -325,7 +334,7 @@ const saveChanges = () => {
   font-size: 18px;
 }
 
-/* SAVE */
+/* BUTTON */
 
 .save-button {
   width: 100%;
